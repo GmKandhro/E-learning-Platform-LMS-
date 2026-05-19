@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import Link from "next/link"
 import { GraduationCap } from "lucide-react"
 
@@ -65,7 +66,9 @@ export default function AuthLayout({
       {/* Right Side - Auth Form */}
       <div className="flex-1 flex items-center justify-center p-8 bg-background">
         <div className="w-full max-w-md">
-          {children}
+          <Suspense fallback={<div className="text-center py-12">Loading...</div>}>
+            {children}
+          </Suspense>
         </div>
       </div>
     </div>
